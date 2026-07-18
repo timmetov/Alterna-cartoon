@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alterna — мультфильмы для изучения турецкого по уровням</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F5F6FA; --paper:#FFFFFF; --ink:#1E2A44; --ink-soft:#48546B; --muted:#95A0B3;
+    --blue:#3B66F5; --blue-dark:#2748C9; --blue-tint:rgba(59,102,245,0.10);
+    --navy:#141B2E; --slate:#5E7A93; --slate-2:#7C93A8;
+    --line: rgba(30,42,68,0.08); --shadow: 0 20px 45px rgba(20,30,60,0.08); --shadow-sm: 0 8px 20px rgba(20,30,60,0.06);
+    --r-lg:24px; --r-md:16px; --maxw:1180px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0; background:var(--bg); color:var(--ink); font-family:'Inter',sans-serif; font-size:16px; line-height:1.55; -webkit-font-smoothing:antialiased;}
+  h1,h2,h3{margin:0; color:var(--ink); font-weight:800; letter-spacing:-0.01em;}
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  a{color:inherit; text-decoration:none;}
+  ::selection{background:var(--blue); color:#fff;}
+  :focus-visible{outline:2px solid var(--blue); outline-offset:3px; border-radius:4px;}
+
+  .bg-deco{position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden;}
+  .bg-deco span{position:absolute; border-radius:50%; border:1px solid rgba(59,102,245,0.10);}
+  .bg-deco .c1{width:640px; height:640px; top:-260px; right:-220px;}
+  .bg-deco .c2{width:420px; height:420px; top:-120px; right:-40px;}
+  .bg-deco .c3{width:520px; height:520px; bottom:-260px; left:-200px;}
+
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 28px; position:relative; z-index:1;}
+
+  header.top{position:sticky; top:0; z-index:50; background:rgba(245,246,250,0.86); backdrop-filter:blur(10px); border-bottom:1px solid var(--line);}
+  .topbar{display:flex; align-items:center; justify-content:space-between; padding:16px 0;}
+  .brand{display:flex; align-items:center; gap:10px;}
+  .brand .mark{width:36px; height:36px; border-radius:11px; background:linear-gradient(135deg,var(--blue),var(--blue-dark)); display:flex; align-items:center; justify-content:center; color:#fff; font-weight:800; font-size:16px; box-shadow:var(--shadow-sm);}
+  .brand-name{font-weight:800; font-size:17px;}
+  .brand-sub{font-size:11px; color:var(--muted); margin-top:1px;}
+  .top-search{display:flex; align-items:center; gap:8px; background:var(--paper); border:1px solid var(--line); border-radius:999px; padding:9px 16px; min-width:230px; box-shadow:var(--shadow-sm);}
+  .top-search input{background:none; border:none; outline:none; color:var(--ink); font-family:'Inter',sans-serif; font-size:13.5px; width:100%;}
+  .top-search input::placeholder{color:var(--muted);}
+  .top-search svg{width:15px;height:15px;color:var(--muted); flex:none;}
+
+  .hero{padding:56px 0 20px; display:grid; grid-template-columns:1.25fr 0.85fr; gap:40px; align-items:start;}
+  @media (max-width:920px){.hero{grid-template-columns:1fr;}}
+  .badge-row{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:22px;}
+  .badge{display:inline-flex; align-items:center; gap:8px; background:var(--paper); border:1px solid var(--line); border-radius:999px; padding:8px 16px 8px 12px; font-size:12.5px; font-weight:600; color:var(--ink-soft); box-shadow:var(--shadow-sm);}
+  .badge .dot{width:20px;height:20px;border-radius:50%; background:var(--blue-tint); display:flex; align-items:center; justify-content:center;}
+  .badge .dot svg{width:11px;height:11px; color:var(--blue);}
+  .badge-by{font-size:12.5px; color:var(--muted);}
+  .hero h1{font-size:clamp(30px,4.2vw,46px); line-height:1.14; max-width:17ch;}
+  .hero h1 .light{font-weight:500; color:var(--ink-soft); display:block;}
+  .hero-bottom-row{display:flex; gap:16px; align-items:center; margin-top:28px; flex-wrap:wrap;}
+  .feature-card{background:var(--paper); border:1px solid var(--line); border-radius:var(--r-lg); box-shadow:var(--shadow); padding:18px 20px; display:flex; gap:16px; align-items:center; max-width:480px;}
+  .feature-card .txt{font-size:13.5px; color:var(--ink-soft); line-height:1.5;}
+  .feature-card .box{flex:none; width:56px; height:56px; border-radius:14px; background:linear-gradient(160deg,var(--slate),var(--slate-2)); display:flex; align-items:center; justify-content:center; box-shadow:var(--shadow-sm);}
+  .feature-card .box svg{width:26px;height:26px; color:#fff;}
+  .cta-row{margin-top:26px;}
+  .cta{display:inline-flex; align-items:center; gap:10px; background:linear-gradient(135deg,var(--blue),var(--blue-dark)); color:#fff; font-weight:700; font-size:14.5px; padding:16px 26px; border-radius:999px; border:none; cursor:pointer; box-shadow:0 16px 34px rgba(59,102,245,0.35); transition:transform 0.2s ease, box-shadow 0.2s ease;}
+  .cta:hover{transform:translateY(-2px); box-shadow:0 20px 40px rgba(59,102,245,0.42);}
+  .cta svg{width:17px;height:17px;}
+  @media (prefers-reduced-motion:reduce){.cta{transition:none;} .cta:hover{transform:none;}}
+
+  .hero-side{display:flex; flex-direction:column; gap:14px;}
+  .stat-card{background:var(--paper); border:1px solid var(--line); border-radius:var(--r-lg); box-shadow:var(--shadow); padding:22px 22px 20px; display:flex; gap:16px; align-items:center;}
+  .stat-card .num{font-size:38px; font-weight:800; line-height:1;}
+  .stat-card .lab{font-size:12.5px; color:var(--muted); margin-top:4px; max-width:22ch;}
+  .icon-pair-card{background:var(--paper); border:1px solid var(--line); border-radius:var(--r-lg); box-shadow:var(--shadow); padding:20px 22px;}
+  .icon-pair{display:flex; gap:14px; margin-bottom:14px;}
+  .icon-pill{width:52px;height:52px;border-radius:14px; display:flex; align-items:center; justify-content:center; box-shadow:var(--shadow-sm);}
+  .icon-pill.a{background:linear-gradient(135deg,#FF7A59,#D9502F);}
+  .icon-pill.b{background:linear-gradient(135deg,var(--blue),var(--blue-dark));}
+  .icon-pill svg{width:24px;height:24px; color:#fff;}
+  .tag-grid{display:grid; grid-template-columns:1fr 1fr; gap:8px;}
+  .tag-chip{background:var(--bg); border:1px solid var(--line); border-radius:10px; padding:9px 10px; font-size:12px; font-weight:600; color:var(--ink-soft); text-align:center; cursor:pointer; transition:background 0.18s ease, color 0.18s ease;}
+  .tag-chip:hover{background:var(--blue-tint); color:var(--blue);}
+  .tag-chip.wide{grid-column:1/-1;}
+
+  .section{padding:54px 0;}
+  .section h2{font-size:clamp(24px,3vw,32px); max-width:18ch; line-height:1.2;}
+  .section h2 .accent{color:var(--blue);}
+
+  .for-you{display:grid; grid-template-columns:0.9fr 1.1fr; gap:40px; align-items:center;}
+  @media (max-width:880px){.for-you{grid-template-columns:1fr;}}
+  .whom-list{display:flex; flex-direction:column; gap:12px; margin-top:26px;}
+  .whom-item{display:flex; align-items:center; gap:10px; flex-wrap:wrap;}
+  .whom-item .left{background:var(--paper); border:1px solid var(--line); border-radius:999px; padding:11px 18px; font-size:13.5px; color:var(--ink-soft); box-shadow:var(--shadow-sm);}
+  .whom-item .right{background:var(--blue); color:#fff; border-radius:999px; padding:11px 18px; font-size:13.5px; font-weight:600;}
+  .for-you-visual{background:var(--paper); border:1px solid var(--line); border-radius:var(--r-lg); box-shadow:var(--shadow); padding:26px;}
+  .fv-mock{background:var(--bg); border-radius:var(--r-md); padding:18px; border:1px solid var(--line);}
+  .fv-mock h3{font-size:18px; line-height:1.25;}
+  .fv-chips{display:flex; gap:8px; margin-top:16px; flex-wrap:wrap;}
+  .fv-chips span{background:var(--paper); border:1px solid var(--line); border-radius:999px; padding:6px 12px; font-size:11.5px; font-weight:700; color:var(--blue);}
+
+  .how-grid{display:grid; grid-template-columns:1.1fr 1fr 1fr; gap:16px; margin-top:30px;}
+  @media (max-width:900px){.how-grid{grid-template-columns:1fr; }}
+  .how-card{border-radius:var(--r-lg); padding:24px; box-shadow:var(--shadow); position:relative; overflow:hidden;}
+  .how-card.slate{background:linear-gradient(160deg,var(--slate),#476277); color:#fff;}
+  .how-card.white{background:var(--paper); border:1px solid var(--line); color:var(--ink);}
+  .how-card.navy{background:var(--navy); color:#fff;}
+  .how-tag{display:inline-flex; align-items:center; gap:7px; font-size:11.5px; font-weight:700; letter-spacing:0.03em; padding:7px 12px; border-radius:999px; margin-bottom:16px;}
+  .how-card.slate .how-tag{background:rgba(255,255,255,0.16); color:#fff;}
+  .how-card.white .how-tag{background:var(--blue-tint); color:var(--blue);}
+  .how-card.navy .how-tag{background:rgba(255,255,255,0.12); color:#fff;}
+  .how-card h4{font-size:19px; font-weight:800; margin-bottom:8px; line-height:1.3;}
+  .how-card p{font-size:13.5px; line-height:1.55; margin:0;}
+  .how-card.slate p{color:rgba(255,255,255,0.85);}
+  .how-card.navy p{color:rgba(255,255,255,0.75);}
+  .how-card.white .stack{display:flex; flex-direction:column; gap:6px; margin-top:16px;}
+  .how-card.white .stack .lvl{background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:8px 10px; font-size:11.5px; font-family:'IBM Plex Mono',monospace; font-weight:600; color:var(--ink-soft); display:flex; justify-content:space-between;}
+  .how-plane{width:44px;height:44px;border-radius:12px; background:rgba(255,255,255,0.12); display:flex; align-items:center; justify-content:center; margin-bottom:14px;}
+  .how-plane svg{width:22px;height:22px; color:#fff;}
+
+  .level-rail{padding:10px 0 6px;}
+  .rail-label{font-size:12px; color:var(--muted); font-weight:600; margin-bottom:14px; text-transform:uppercase; letter-spacing:0.06em;}
+  .tiles{display:flex; gap:10px; flex-wrap:wrap;}
+  .tile-btn{background:var(--paper); border:1px solid var(--line); border-radius:14px; padding:14px 18px; cursor:pointer; text-align:left; min-width:118px; box-shadow:var(--shadow-sm); transition:background 0.2s ease, color 0.2s ease, border-color 0.2s ease;}
+  .tile-btn .code{font-family:'IBM Plex Mono',monospace; font-weight:700; font-size:17px; display:block; color:var(--ink);}
+  .tile-btn .name{font-size:11.5px; color:var(--muted); margin-top:2px; display:block;}
+  .tile-btn:hover{border-color:var(--blue);}
+  .tile-btn.active{background:linear-gradient(135deg,var(--blue),var(--blue-dark)); border-color:transparent;}
+  .tile-btn.active .code, .tile-btn.active .name{color:#fff;}
+  @media (prefers-reduced-motion:reduce){.tile-btn{transition:none;}}
+
+  .level-panel{padding:40px 0 10px; display:none;}
+  .level-panel.active{display:block; animation:fadeIn 0.3s ease;}
+  @keyframes fadeIn{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);}}
+  @media (prefers-reduced-motion:reduce){.level-panel.active{animation:none;}}
+
+  .level-head{display:flex; gap:20px; align-items:flex-start; flex-wrap:wrap;}
+  .level-head .big-code{font-family:'IBM Plex Mono',monospace; font-weight:700; font-size:44px; color:var(--blue); line-height:1;}
+  .level-head h2{font-size:24px;}
+  .level-head .turkce{color:var(--muted); font-weight:600; font-size:15px;}
+  .level-desc{max-width:70ch; color:var(--ink-soft); margin:16px 0 6px; font-size:14.5px;}
+
+  .section-label{display:flex; align-items:baseline; gap:10px; margin:34px 0 16px;}
+  .section-label h3{font-size:17px;}
+  .section-label .count{font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--blue); background:var(--blue-tint); padding:3px 9px; border-radius:999px; font-weight:600;}
+  .section-note{color:var(--muted); font-size:12.5px; margin:-10px 0 16px; max-width:70ch;}
+
+  .grid{display:grid; grid-template-columns:repeat(4,1fr); gap:12px;}
+  @media (max-width:1040px){.grid{grid-template-columns:repeat(3,1fr);}}
+  @media (max-width:760px){.grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:480px){.grid{grid-template-columns:1fr;}}
+
+  .vcard{background:var(--paper); border:1px solid var(--line); border-radius:var(--r-md); overflow:hidden; display:flex; flex-direction:column; box-shadow:var(--shadow-sm); transition:box-shadow 0.2s ease, transform 0.2s ease, border-color 0.2s ease;}
+  .vcard:hover{box-shadow:var(--shadow); transform:translateY(-2px); border-color:rgba(59,102,245,0.35);}
+  @media (prefers-reduced-motion:reduce){.vcard{transition:none;} .vcard:hover{transform:none;}}
+  .vthumb{aspect-ratio:16/9; display:flex; align-items:center; justify-content:center; border-bottom:1px solid var(--line); position:relative;}
+  .vthumb .playc{width:38px;height:38px;border-radius:50%; background:rgba(255,255,255,0.9); display:flex; align-items:center; justify-content:center; box-shadow:0 8px 18px rgba(0,0,0,0.18);}
+  .vthumb .playc svg{width:15px;height:15px; color:var(--ink);}
+  .kind-tag{position:absolute; top:8px; right:8px; font-size:8.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; background:rgba(255,255,255,0.85); color:var(--ink); padding:3px 7px; border-radius:999px;}
+  .lvltag{position:absolute; top:8px; left:8px; font-family:'IBM Plex Mono',monospace; font-weight:700; font-size:10.5px; color:#fff; background:rgba(0,0,0,0.28); padding:3px 8px; border-radius:999px;}
+  .vbody{padding:13px 14px 14px; display:flex; flex-direction:column; gap:6px; flex:1;}
+  .vtitle{font-weight:700; font-size:13.5px; line-height:1.35;}
+  .vchan{font-size:11.5px; color:var(--muted); font-family:'IBM Plex Mono',monospace;}
+  .vdesc{font-size:12px; color:var(--ink-soft); line-height:1.5; flex:1;}
+  .go{display:inline-flex; align-items:center; gap:6px; font-size:11.5px; font-weight:700; color:var(--blue); margin-top:2px;}
+  .go svg{width:11px;height:11px; transition:transform 0.2s ease;}
+  .vcard:hover .go svg{transform:translateX(3px);}
+
+  .bonus-strip{margin-top:32px; padding:16px 18px; background:var(--paper); border:1px dashed var(--line); border-radius:var(--r-md); display:flex; flex-wrap:wrap; gap:10px 22px; align-items:center; color:var(--muted); font-size:12.5px;}
+  .bonus-strip b{color:var(--ink);}
+  .bonus-strip a{color:var(--blue); border-bottom:1px solid rgba(59,102,245,0.3);}
+
+  .no-results{color:var(--muted); font-size:13px; padding:18px 0;}
+
+  footer{border-top:1px solid var(--line); margin-top:60px; padding:30px 0 46px; color:var(--muted); font-size:12.5px;}
+  footer .fgrid{display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap;}
+  footer a{color:var(--blue);}
+  footer .fnote{max-width:64ch; margin-top:12px; line-height:1.6;}
+</style>
+</head>
+<body>
+<div class="bg-deco" aria-hidden="true"><span class="c1"></span><span class="c2"></span><span class="c3"></span></div>
+
+<header class="top">
+  <div class="wrap topbar">
+    <div class="brand">
+      <div class="mark">A</div>
+      <div><div class="brand-name">Alterna</div><div class="brand-sub">Çizgi Film Kütüphanesi</div></div>
+    </div>
+    <div class="top-search">
+      <svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input id="searchBox" type="text" placeholder="Искать мультфильм, канал…">
+    </div>
+  </div>
+</header>
+
+<section class="wrap hero">
+  <div>
+    <div class="badge-row">
+      <div class="badge"><span class="dot"><svg viewBox="0 0 24 24" fill="none"><path d="m10 8.5 6 3.5-6 3.5v-7Z" fill="currentColor"/><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/></svg></span>КАТАЛОГ МУЛЬТФИЛЬМОВ</div>
+      <div class="badge-by">от онлайн-школы Alterna</div>
+    </div>
+    <h1><span class="light">Учите турецкий</span>с мультфильмами — по вашему уровню</h1>
+    <div class="hero-bottom-row">
+      <div class="feature-card">
+        <div class="box"><svg viewBox="0 0 24 24" fill="none"><path d="M4 5h16M4 12h16M4 19h9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div class="txt">Живая, естественная речь для аудирования — от простых детских сериалов TRT Çocuk до взрослой турецкой анимации.</div>
+      </div>
+    </div>
+    <div class="cta-row">
+      <button class="cta" id="ctaStart">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12l7 7 7-7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        ВЫБРАТЬ УРОВЕНЬ
+      </button>
+    </div>
+  </div>
+  <div class="hero-side">
+    <div class="stat-card">
+      <div><div class="num">5</div><div class="lab">уровней CEFR — от Pepee до взрослой анимации</div></div>
+    </div>
+    <div class="icon-pair-card">
+      <div class="icon-pair">
+        <div class="icon-pill a"><svg viewBox="0 0 24 24" fill="none"><path d="m10 8.5 6 3.5-6 3.5v-7Z" fill="#fff"/><circle cx="12" cy="12" r="9" stroke="#fff" stroke-width="1.6"/></svg></div>
+        <div class="icon-pill b"><svg viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h16M4 18h10" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></div>
+      </div>
+      <div class="tag-grid">
+        <div class="tag-chip">Детские сериалы</div>
+        <div class="tag-chip">Официальные каналы</div>
+        <div class="tag-chip wide">Взрослая турецкая анимация — для C1</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap section for-you">
+  <div>
+    <h2>Этот каталог <span class="accent">подходит вам</span>, если вы:</h2>
+    <div class="whom-list">
+      <div class="whom-item"><span class="left">Устали от учебников</span><span class="right">и хотите тренировать слух на живой речи</span></div>
+      <div class="whom-item"><span class="left">Изучаете турецкий с ребёнком</span><span class="right">и ищете настоящий турецкий контент для детей</span></div>
+      <div class="whom-item"><span class="left">Уже понимаете простую речь</span><span class="right">и готовы к историческим и взрослым сюжетам</span></div>
+      <div class="whom-item"><span class="left">Хотите отдыхать и учиться одновременно</span><span class="right">мультфильмы вместо серий и подкастов</span></div>
+    </div>
+  </div>
+  <div class="for-you-visual">
+    <div class="fv-mock">
+      <div class="badge"><span class="dot"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12a8 8 0 1 1 16 0 8 8 0 0 1-16 0Z" stroke="currentColor" stroke-width="2"/></svg></span>ALTERNA · ÇİZGİ FİLM</div>
+      <h3>Basit hikâyelerden gerçek Türkçeye</h3>
+      <div class="fv-chips"><span>A1</span><span>A2</span><span>B1</span><span>B2</span><span>C1</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap section">
+  <h2>Как устроен <span class="accent">каталог?</span></h2>
+  <div class="how-grid">
+    <div class="how-card slate">
+      <div class="how-tag">настоящий контент</div>
+      <h4>Только реальные каналы и шоу</h4>
+      <p>Никаких выдуманных ссылок — только официальные каналы TRT Çocuk и реальные, издаваемые турецкие мультсериалы и фильмы.</p>
+      <div class="how-shelf" style="display:flex;gap:6px;margin-top:16px;"><i style="width:10px;height:36px;background:rgba(255,255,255,0.4);border-radius:2px;"></i><i style="width:10px;height:50px;background:rgba(255,255,255,0.4);border-radius:2px;"></i><i style="width:10px;height:28px;background:rgba(255,255,255,0.4);border-radius:2px;"></i><i style="width:10px;height:44px;background:rgba(255,255,255,0.4);border-radius:2px;"></i></div>
+    </div>
+    <div class="how-card white">
+      <div class="how-tag">5 уровней CEFR</div>
+      <h4>От самых простых до взрослых сюжетов</h4>
+      <p>Малышовые сериалы уступают место историческому эпосу, а затем — полнометражной анимации для взрослых.</p>
+      <div class="stack">
+        <div class="lvl"><span>A1 · A2</span><span>детские сериалы TRT Çocuk</span></div>
+        <div class="lvl"><span>B1 · B2</span><span>эпос, история, приключения</span></div>
+        <div class="lvl"><span>C1</span><span>взрослая турецкая анимация</span></div>
+      </div>
+    </div>
+    <div class="how-card navy">
+      <div class="how-plane"><svg viewBox="0 0 24 24" fill="none"><path d="M20 4 3 11l6 2m11-9-4 16-6-6m10-10L9 13" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="how-tag">только легальные ссылки</div>
+      <h4>Официальные каналы и трейлеры</h4>
+      <p>Мы не даём ссылки на пиратские полные версии фильмов — только официальные каналы, трейлеры и подборки TRT Çocuk.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap level-rail" id="levels">
+  <div class="rail-label">Выберите уровень</div>
+  <div class="tiles" id="tileNav"></div>
+</section>
+
+<main class="wrap" id="panels"></main>
+
+<footer class="wrap">
+  <div class="fgrid">
+    <div>© Alterna, онлайн-школа турецкого языка</div>
+    <div>Подборка обновлена и проверена в июле 2026</div>
+  </div>
+  <div class="fnote">
+    Реальный турецкий мультконтент для взрослого уровня (B2–C1) на YouTube ограничен, поэтому эта подборка меньше и точнее наших каталогов видео и книг — мы сознательно не стали добивать её случайными ссылками, чтобы всё оставалось рабочим. Все каналы и шоу — настоящие (TRT Çocuk и его франшизы, «Kötü Kedi Şerafettin»), ссылки проверены вручную. Там, где мы не нашли прямую страницу конкретной серии, стоит пометка «Поиск на YouTube» — такая ссылка гарантированно откроется и покажет актуальные видео.
+  </div>
+</footer>
+
+<script>
+const ARROW_ICON = '<svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const PLAY_ICON = '<div class="playc"><svg viewBox="0 0 24 24" fill="none"><path d="M9 7v10l8-5-8-5Z" fill="currentColor"/></svg></div>';
+const THUMB_COLORS = ["linear-gradient(135deg,#FFE3D1,#FFC9A8)","linear-gradient(135deg,#DCEBFF,#BBD3FF)","linear-gradient(135deg,#E4F5EE,#BCE6D2)","linear-gradient(135deg,#FBE3EC,#F4C2D6)"];
+
+const LEVEL_CODES = ["A1","A2","B1","B2","C1"];
+const LEVEL_NAMES = ["Başlangıç · Начальный","Temel · Элементарный","Orta · Средний","Orta Üstü · Выше среднего","İleri · Продвинутый"];
+const LEVEL_DESC = [
+  "Самая простая, медленная и понятная речь: сериалы для дошкольников, где взрослый диктор проговаривает каждое слово чётко.",
+  "Более длинные серии с простыми диалогами и сюжетом — уже настоящие истории, но всё ещё детская лексика.",
+  "Исторические и приключенческие сериалы TRT Çocuk с более богатой лексикой, включая эпос и фольклор.",
+  "Те же сериалы, но уже в оригинальном темпе повествования — хорошо тренировать восприятие быстрой речи.",
+  "Взрослая турецкая анимация — сленг, юмор, культурные отсылки и никакой адаптации под изучающих язык."
+];
+
+// kind: "Канал" | "Шоу" | "Плейлист" | "Трейлер"
+const ITEMS = [
+  {title:"TRT Çocuk", channel:"Официальный канал", kind:"Канал", min:0, max:2, url:"https://www.youtube.com/trtcocuk", desc:"Главный государственный детский канал Турции — сотни серий разных мультфильмов, ежедневные обновления."},
+  {title:"TRT Çocuk 2", channel:"Официальный канал", kind:"Канал", min:0, max:2, url:"https://www.youtube.com/@trtcocuk2", desc:"Второй канал франшизы TRT Çocuk с дополнительными сериями и новыми проектами."},
+  {title:"TRT Diyanet Çocuk", channel:"Официальный канал", kind:"Канал", min:0, max:1, url:"https://www.youtube.com/@TRTDiyanetCocuk", desc:"Спокойные, ценностно-ориентированные истории для самых маленьких."},
+  {title:"Pepee", channel:"TRT Çocuk", kind:"Шоу", min:0, max:1, url:"https://www.youtube.com/results?search_query=Pepee+TRT+%C3%87ocuk", desc:"Один из самых узнаваемых персонажей турецкой детской анимации — простые слова, медленная речь."},
+  {title:"Niloya", channel:"TRT Çocuk", kind:"Шоу", min:0, max:1, url:"https://www.youtube.com/results?search_query=Niloya+TRT+%C3%87ocuk", desc:"Сериал о девочке из турецкой деревни — простой быт, простой язык."},
+  {title:"İbi", channel:"TRT Çocuk", kind:"Шоу", min:0, max:1, url:"https://www.youtube.com/results?search_query=%C4%B0bi+TRT+%C3%87ocuk", desc:"Добрый инопланетянин учится жить среди людей — короткие простые диалоги."},
+  {title:"Rafadan Tayfa, Niloya, Pepee — подборка", channel:"TRT Çocuk", kind:"Плейлист", min:0, max:2, url:"https://www.youtube.com/playlist?list=PL3JGbNGTEBX-t9q8WFKUmhj5N7i-AnNWw", desc:"Готовый плейлист с сериями сразу нескольких популярных сериалов TRT Çocuk."},
+  {title:"Rafadan Tayfa", channel:"TRT Çocuk", kind:"Шоу", min:1, max:3, url:"https://www.trtcocuk.net.tr/rafadan-tayfa", desc:"Самый популярный сериал TRT Çocuk о четырёх друзьях — простой, но живой разговорный язык."},
+  {title:"Rafadan Tayfa — 1. Bölüm", channel:"TRT Çocuk", kind:"Шоу", min:1, max:2, url:"https://www.trtcocuk.net.tr/video/rafadan-tayfa-1", desc:"Первая серия «Rafadan Tayfa» — удобно начать именно с неё."},
+  {title:"Ege ile Gaga", channel:"TRT Çocuk", kind:"Шоу", min:1, max:2, url:"https://www.youtube.com/results?search_query=Ege+ile+Gaga+TRT+%C3%87ocuk", desc:"Приключения мальчика и говорящей птицы — простой, но разнообразный словарный запас."},
+  {title:"Nane ile Limon", channel:"TRT Çocuk", kind:"Шоу", min:1, max:2, url:"https://www.youtube.com/results?search_query=Nane+ile+Limon+TRT+%C3%87ocuk", desc:"Дружба и повседневные ситуации — хороший словарь для темы «дом и семья»."},
+  {title:"Kardeşim Ozi", channel:"TRT Çocuk", kind:"Шоу", min:1, max:2, url:"https://www.youtube.com/results?search_query=Karde%C5%9Fim+Ozi+TRT+%C3%87ocuk", desc:"Сериал о брате и сестре — бытовые диалоги, простой юмор."},
+  {title:"Elif'in Düşleri", channel:"TRT Çocuk", kind:"Шоу", min:1, max:2, url:"https://www.youtube.com/results?search_query=Elif%27in+D%C3%BC%C5%9Fleri+TRT+%C3%87ocuk", desc:"Фантазийные сны девочки Элиф — образная, но не сложная лексика."},
+  {title:"Trafik Tayfa", channel:"TRT Çocuk", kind:"Шоу", min:1, max:2, url:"https://www.trtcocuk.net.tr/trafik-tayfa", desc:"Обучающий сериал о правилах дорожного движения — полезная бытовая лексика."},
+  {title:"Keloğlan Masalları", channel:"TRT Çocuk", kind:"Шоу", min:1, max:3, url:"https://www.youtube.com/results?search_query=Kelo%C4%9Flan+Masallar%C4%B1+TRT+%C3%87ocuk", desc:"Экранизация сказок о турецком фольклорном герое Кëлоглане."},
+  {title:"Cille", channel:"TRT Çocuk", kind:"Шоу", min:2, max:3, url:"https://www.youtube.com/results?search_query=Cille+TRT+%C3%87ocuk", desc:"Сериал с более насыщенным сюжетом и лексикой, чем малышовые шоу."},
+  {title:"Dede Korkut Hikâyeleri", channel:"TRT Çocuk", kind:"Шоу", min:2, max:4, url:"https://www.youtube.com/results?search_query=Dede+Korkut+Hikayeleri+TRT+%C3%87ocuk", desc:"Анимационная версия древнего тюркского эпоса — архаичная и образная лексика, отличная тренировка на B1–C1."},
+  {title:"İstanbul Muhafızları", channel:"TRT Çocuk", kind:"Шоу", min:2, max:4, url:"https://www.youtube.com/results?search_query=%C4%B0stanbul+Muhaf%C4%B1zlar%C4%B1+TRT+%C3%87ocuk", desc:"Историко-приключенческий сериал о защитниках Стамбула — более сложный, «взрослый» словарь."},
+  {title:"TRT Çocuk Oyun Dünyası", channel:"Официальный канал", kind:"Канал", min:1, max:3, url:"https://www.youtube.com/@trtcocukoyundunyasi", desc:"Игровой канал франшизы — геймплейные видео с живой разговорной речью персонажей."},
+  {title:"Kötü Kedi Şerafettin — resmi kanal", channel:"Официальный канал фильма", kind:"Канал", min:4, max:4, url:"https://www.youtube.com/c/kotukediserafettinfilmi", desc:"Официальный канал культового взрослого турецкого анимационного фильма «Bad Cat»."},
+  {title:"Kötü Kedi Şerafettin — resmi fragman", channel:"Официальный трейлер", kind:"Трейлер", min:4, max:4, url:"https://www.youtube.com/watch?v=5svfPJqEcpI", desc:"Официальный трейлер взрослого анимационного фильма про кота-антигероя из Бейоглу — стамбульский сленг и чёрный юмор."},
+
+  // ---- more TRT Çocuk originals: A1–A2 ----
+  {title:"Kuzucuk", channel:"TRT Çocuk", kind:"Шоу", min:0, max:1, url:"https://www.youtube.com/results?search_query=Kuzucuk+TRT+%C3%87ocuk", desc:"Простой сериал о ягнёнке для самых маленьких зрителей."},
+  {title:"Canım Kardeşim", channel:"TRT Çocuk", kind:"Шоу", min:0, max:1, url:"https://www.youtube.com/results?search_query=Can%C4%B1m+Karde%C5%9Fim+TRT+%C3%87ocuk", desc:"Тёплый сериал о брате и сестре — простая семейная лексика."},
+  {title:"Çatlak Yumurtalar", channel:"TRT Çocuk", kind:"Шоу", min:0, max:1, url:"https://www.youtube.com/results?search_query=%C3%87atlak+Yumurtalar+TRT+%C3%87ocuk", desc:"Забавный сериал про вылупляющихся из яиц персонажей — короткие простые фразы."},
+  {title:"Pak ile Pırpır", channel:"TRT Çocuk", kind:"Шоу", min:0, max:1, url:"https://www.youtube.com/results?search_query=Pak+ile+P%C4%B1rp%C4%B1r+TRT+%C3%87ocuk", desc:"Дуэт персонажей для дошкольников с очень простым языком."},
+  {title:"Pata Pata", channel:"TRT Çocuk", kind:"Шоу", min:0, max:1, url:"https://www.youtube.com/results?search_query=Pata+Pata+TRT+%C3%87ocuk", desc:"Короткие эпизоды для самых маленьких — базовая лексика."},
+  {title:"Serçe Kuş", channel:"TRT Çocuk", kind:"Шоу", min:0, max:1, url:"https://www.youtube.com/results?search_query=Ser%C3%A7e+Ku%C5%9F+TRT+%C3%87ocuk", desc:"История про воробья — простая природная лексика."},
+  {title:"Tatonka", channel:"TRT Çocuk", kind:"Шоу", min:0, max:1, url:"https://www.youtube.com/results?search_query=Tatonka+TRT+%C3%87ocuk", desc:"Приключенческий сериал для дошкольников с простыми диалогами."},
+  {title:"Mutlu Oyuncak Dükkanı", channel:"TRT Çocuk", kind:"Шоу", min:0, max:1, url:"https://www.youtube.com/results?search_query=Mutlu+Oyuncak+D%C3%BCkkan%C4%B1+TRT+%C3%87ocuk", desc:"Сериал про магазин игрушек — лексика предметов и покупок."},
+  {title:"Şef Roka'nın Lezzet Dünyası", channel:"TRT Çocuk", kind:"Шоу", min:0, max:1, url:"https://www.youtube.com/results?search_query=%C5%9Eef+Roka+TRT+%C3%87ocuk", desc:"Кулинарное шоу для детей — лексика еды и готовки."},
+  {title:"Yoohoo ve Arkadaşları", channel:"TRT Çocuk", kind:"Шоу", min:0, max:1, url:"https://www.youtube.com/results?search_query=Yoohoo+ve+Arkadaşları+T%C3%BCrk%C3%A7e", desc:"Международный сериал о зверятах в турецком дубляже — простая лексика природы."},
+  {title:"Arı Maya", channel:"Türkçe dublaj", kind:"Шоу", min:0, max:1, url:"https://www.youtube.com/results?search_query=Ar%C4%B1+Maya+T%C3%BCrk%C3%A7e+dublaj", desc:"Классическая «Пчела Майя» в турецком дубляже — знакомый сюжет облегчает понимание."},
+  {title:"Doku", channel:"TRT Çocuk", kind:"Шоу", min:0, max:1, url:"https://www.youtube.com/results?search_query=Doku+TRT+%C3%87ocuk", desc:"Сериал для дошкольников с простыми сюжетами."},
+  {title:"Kare", channel:"TRT Çocuk", kind:"Шоу", min:0, max:1, url:"https://www.youtube.com/results?search_query=Kare+TRT+%C3%87ocuk", desc:"Ещё один персонаж вселенной TRT Çocuk для самых маленьких."},
+  {title:"Aslan", channel:"TRT Çocuk", kind:"Шоу", min:0, max:1, url:"https://www.youtube.com/results?search_query=Aslan+TRT+%C3%87ocuk", desc:"Простой сериал о льве и его друзьях."},
+  {title:"Hapşuu", channel:"TRT Çocuk", kind:"Шоу", min:0, max:1, url:"https://www.youtube.com/results?search_query=Haps%C5%9Fuu+TRT+%C3%87ocuk", desc:"Короткие забавные эпизоды для дошкольников."},
+  {title:"Emiray", channel:"TRT Çocuk", kind:"Шоу", min:0, max:1, url:"https://www.youtube.com/results?search_query=Emiray+TRT+%C3%87ocuk", desc:"Сериал для дошкольников из текущей линейки TRT Çocuk."},
+  {title:"Doru", channel:"TRT Çocuk", kind:"Шоу", min:0, max:2, url:"https://www.youtube.com/results?search_query=Doru+TRT+%C3%87ocuk", desc:"Приключенческий сериал о поиске сокровищ — простой, но насыщенный событиями сюжет."},
+  {title:"Pırıl", channel:"TRT Çocuk", kind:"Шоу", min:0, max:1, url:"https://www.youtube.com/results?search_query=P%C4%B1r%C4%B1l+TRT+%C3%87ocuk", desc:"Сериал для дошкольников с простым языком повседневных ситуаций."},
+  {title:"Pırdino", channel:"TRT Çocuk", kind:"Шоу", min:0, max:1, url:"https://www.youtube.com/results?search_query=P%C4%B1rdino+TRT+%C3%87ocuk", desc:"Один из любимых персонажей юной аудитории TRT Çocuk."},
+  {title:"Bu Ne Bu", channel:"TRT Çocuk", kind:"Шоу", min:0, max:1, url:"https://www.youtube.com/results?search_query=Bu+Ne+Bu+TRT+%C3%87ocuk", desc:"Познавательное шоу-загадка простыми словами: «Что это такое?»"},
+  {title:"Arkadaşım Bıdı", channel:"TRT Çocuk", kind:"Шоу", min:0, max:1, url:"https://www.youtube.com/results?search_query=Arkada%C5%9F%C4%B1m+B%C4%B1d%C4%B1+TRT+%C3%87ocuk", desc:"Сериал о дружбе для самых маленьких зрителей."},
+
+  // ---- more TRT Çocuk: A2–B1 ----
+  {title:"Rüzgar Gülü", channel:"TRT Çocuk", kind:"Шоу", min:1, max:2, url:"https://www.youtube.com/results?search_query=R%C3%BCzgar+G%C3%BCl%C3%BC+TRT+%C3%87ocuk", desc:"Викторина для детей — вопросы и ответы, полезная лексика для знаний об окружающем мире."},
+  {title:"Tel Ali", channel:"TRT Çocuk", kind:"Шоу", min:1, max:2, url:"https://www.youtube.com/results?search_query=Tel+Ali+TRT+%C3%87ocuk", desc:"Развлекательное шоу с простыми диалогами ведущих."},
+  {title:"Tilki", channel:"TRT Çocuk", kind:"Шоу", min:1, max:2, url:"https://www.youtube.com/results?search_query=Tilki+TRT+%C3%87ocuk", desc:"Сериал про лису — бытовая и природная лексика."},
+  {title:"Yarışçı", channel:"TRT Çocuk", kind:"Шоу", min:1, max:2, url:"https://www.youtube.com/results?search_query=Yar%C4%B1%C5%9F%C3%A7%C4%B1+TRT+%C3%87ocuk", desc:"Соревновательное шоу с динамичными, но простыми репликами."},
+  {title:"Mancınık", channel:"TRT Çocuk", kind:"Шоу", min:1, max:2, url:"https://www.youtube.com/results?search_query=Manc%C4%B1n%C4%B1k+TRT+%C3%87ocuk", desc:"Игровая передача TRT Çocuk с активной разговорной речью."},
+  {title:"Su Elçileri", channel:"TRT Çocuk", kind:"Шоу", min:1, max:3, url:"https://www.youtube.com/results?search_query=Su+El%C3%A7ileri+TRT+%C3%87ocuk", desc:"Образовательный сериал об экологии и воде — тематическая лексика."},
+  {title:"Köstebekgiller", channel:"TRT Çocuk", kind:"Шоу", min:1, max:3, url:"https://www.youtube.com/results?search_query=K%C3%B6stebekgiller+TRT+%C3%87ocuk", desc:"Семейный сериал о кротах — простые бытовые диалоги."},
+  {title:"Küçük Hezarfen", channel:"TRT Çocuk", kind:"Шоу", min:1, max:4, url:"https://www.youtube.com/results?search_query=K%C3%BC%C3%A7%C3%BCk+Hezarfen+TRT+%C3%87ocuk", desc:"Сериал о юном изобретателе, вдохновлённом Хезарфеном Ахмедом Челеби — научная и историческая лексика."},
+  {title:"Dijital Tayfa", channel:"TRT Çocuk", kind:"Шоу", min:1, max:2, url:"https://www.youtube.com/results?search_query=Dijital+Tayfa+TRT+%C3%87ocuk", desc:"Современный сериал о цифровых технологиях для детей."},
+  {title:"Alim Dedemin Bilim Evi", channel:"TRT Çocuk", kind:"Шоу", min:1, max:4, url:"https://www.youtube.com/results?search_query=Alim+Dedemin+Bilim+Evi+TRT+%C3%87ocuk", desc:"Научно-популярное шоу «Дом науки дедушки Алима» — понятные объяснения явлений."},
+  {title:"Nasıl Acaba", channel:"TRT Çocuk", kind:"Шоу", min:1, max:2, url:"https://www.youtube.com/results?search_query=Nas%C4%B1l+Acaba+TRT+%C3%87ocuk", desc:"Познавательная передача «Интересно, как?» — простые объяснения на бытовые темы."},
+  {title:"Kuklalı Köşk", channel:"TRT Çocuk", kind:"Шоу", min:1, max:2, url:"https://www.youtube.com/results?search_query=Kuklal%C4%B1+K%C3%B6%C5%9Fk+TRT+%C3%87ocuk", desc:"Кукольное шоу с простыми диалогами персонажей."},
+  {title:"Gizemler Diyarına Yolculuk", channel:"TRT Çocuk", kind:"Шоу", min:2, max:4, url:"https://www.youtube.com/results?search_query=Gizemler+Diyar%C4%B1na+Yolculuk+TRT+%C3%87ocuk", desc:"Приключенческий сериал-загадка с более сложным сюжетом и лексикой."},
+  {title:"Çınar Bir Varmış Bir Yokmuş", channel:"TRT Çocuk", kind:"Шоу", min:2, max:4, url:"https://www.youtube.com/results?search_query=%C3%87%C4%B1nar+Bir+Varm%C4%B1%C5%9F+Bir+Yokmu%C5%9F+TRT+%C3%87ocuk", desc:"Сериал-сказитель «Однажды было — однажды не было» — фольклорный стиль повествования."},
+  {title:"Kelile ve Dimne", channel:"TRT Çocuk", kind:"Шоу", min:2, max:4, url:"https://www.youtube.com/results?search_query=Kelile+ve+Dimne+TRT+%C3%87ocuk", desc:"Анимация по мотивам классического сборника басен «Калила и Димна» — образный язык и мораль в конце истории."},
+
+  // ---- popular international cartoons in Turkish dub (real, air on Turkish kids channels) ----
+  {title:"Pocoyo (Türkçe dublaj)", channel:"Türkçe dublaj", kind:"Шоу", min:0, max:1, url:"https://www.youtube.com/results?search_query=Pocoyo+T%C3%BCrk%C3%A7e+dublaj", desc:"Всемирно известный сериал для малышей — очень простая, повторяющаяся речь."},
+  {title:"Tayo (Türkçe dublaj)", channel:"Türkçe dublaj", kind:"Шоу", min:0, max:1, url:"https://www.youtube.com/results?search_query=Tayo+T%C3%BCrk%C3%A7e+dublaj", desc:"Корейский сериал про автобус Тайо в турецком дубляже — простой словарь транспорта."},
+  {title:"Trotro (Türkçe dublaj)", channel:"Türkçe dublaj", kind:"Шоу", min:0, max:1, url:"https://www.youtube.com/results?search_query=Trotro+T%C3%BCrk%C3%A7e+dublaj", desc:"Короткие серии про ослика Тротро — простейшие фразы для самых маленьких."},
+  {title:"Tutitu (Türkçe dublaj)", channel:"Türkçe dublaj", kind:"Шоу", min:0, max:1, url:"https://www.youtube.com/results?search_query=Tutitu+T%C3%BCrk%C3%A7e", desc:"Почти без слов, но с турецкими подписями и озвучкой ведущего — хорошо для самого начала."},
+  {title:"Pijamaskeliler (PJ Masks, Türkçe dublaj)", channel:"Türkçe dublaj", kind:"Шоу", min:0, max:2, url:"https://www.youtube.com/results?search_query=Pijamaskeliler+T%C3%BCrk%C3%A7e+dublaj", desc:"«Герои в масках» на турецком — знакомый сюжет облегчает понимание диалогов."},
+  {title:"PAW Patrol (Türkçe dublaj)", channel:"Türkçe dublaj", kind:"Шоу", min:0, max:2, url:"https://www.youtube.com/results?search_query=Paw+Patrol+T%C3%BCrk%C3%A7e+dublaj", desc:"«Щенячий патруль» на турецком — простые команды и диалоги, знакомые многим детям."},
+  {title:"Pororo (Türkçe dublaj)", channel:"Türkçe dublaj", kind:"Шоу", min:0, max:1, url:"https://www.youtube.com/results?search_query=Pororo+T%C3%BCrk%C3%A7e+dublaj", desc:"Корейский пингвинёнок Пороро на турецком — базовая лексика дружбы и игр."},
+  {title:"Sünger Bob (Türkçe dublaj)", channel:"Türkçe dublaj", kind:"Шоу", min:1, max:3, url:"https://www.youtube.com/results?search_query=S%C3%BCnger+Bob+T%C3%BCrk%C3%A7e+dublaj", desc:"«Губка Боб» на турецком — знакомый юмор облегчает восприятие более быстрой речи."},
+  {title:"Tom ve Jerry (Türkçe dublaj)", channel:"Türkçe dublaj", kind:"Шоу", min:1, max:3, url:"https://www.youtube.com/results?search_query=Tom+ve+Jerry+T%C3%BCrk%C3%A7e+dublaj", desc:"Классика без слов, но с турецкими вставками и комментариями в некоторых версиях."},
+  {title:"Scooby Doo (Türkçe dublaj)", channel:"Türkçe dublaj", kind:"Шоу", min:1, max:3, url:"https://www.youtube.com/results?search_query=Scooby+Doo+T%C3%BCrk%C3%A7e+dublaj", desc:"Детективные истории с говорящей собакой — чуть более сложные диалоги, знакомый сюжет."},
+  {title:"Thomas ve Arkadaşları (Türkçe dublaj)", channel:"Türkçe dublaj", kind:"Шоу", min:0, max:2, url:"https://www.youtube.com/results?search_query=Thomas+ve+Arkada%C5%9Flar%C4%B1+T%C3%BCrk%C3%A7e+dublaj", desc:"«Паровозик Томас» на турецком — простая, чёткая речь персонажей-паровозов."},
+  {title:"Winx Club (Türkçe dublaj)", channel:"Türkçe dublaj", kind:"Шоу", min:2, max:3, url:"https://www.youtube.com/results?search_query=Winx+Club+T%C3%BCrk%C3%A7e+dublaj", desc:"Сериал для подростков про фей — более взрослая лексика и разговорные обороты."},
+
+  // ---- adult / independent Turkish animation for C1 ----
+  {title:"AnimaTurk Animations", channel:"Независимая студия, Стамбул", kind:"Канал", min:3, max:4, url:"https://www.youtube.com/c/AnimaTurkTv", desc:"Стамбульская студия авторской анимации со своими сериями — живой, не адаптированный турецкий."},
+  {title:"Canlandıranlar Film Festivali", channel:"Международный анимационный фестиваль", kind:"Поиск", min:4, max:4, url:"https://www.youtube.com/results?search_query=Canland%C4%B1ranlar+Film+Festivali", desc:"Турецкий международный фестиваль независимой анимации — короткометражки для взрослой аудитории 18+."}
+];
+
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+
+function itemCard(it, colorIdx){
+  const lvlLabel = it.min===it.max ? LEVEL_CODES[it.min] : (LEVEL_CODES[it.min]+"–"+LEVEL_CODES[it.max]);
+  return `<a class="vcard" href="${it.url}" target="_blank" rel="noopener" data-search="${esc((it.title+' '+it.channel+' '+it.kind).toLowerCase())}">
+    <div class="vthumb" style="background:${THUMB_COLORS[colorIdx%THUMB_COLORS.length]}">
+      <span class="lvltag">${esc(lvlLabel)}</span>
+      <span class="kind-tag">${esc(it.kind)}</span>
+      ${PLAY_ICON}
+    </div>
+    <div class="vbody">
+      <div class="vtitle">${esc(it.title)}</div>
+      <div class="vchan">${esc(it.channel)}</div>
+      <div class="vdesc">${esc(it.desc)}</div>
+      <div class="go">Открыть ${ARROW_ICON}</div>
+    </div>
+  </a>`;
+}
+
+function renderTiles(){
+  const nav = document.getElementById('tileNav');
+  nav.innerHTML = LEVEL_CODES.map((code,i)=>`
+    <button class="tile-btn${i===0?' active':''}" data-idx="${i}">
+      <span class="code">${code}</span>
+      <span class="name">${LEVEL_NAMES[i].split(' · ')[0]}</span>
+    </button>`).join('');
+  nav.querySelectorAll('.tile-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=>selectLevel(parseInt(btn.dataset.idx)));
+  });
+}
+
+function renderPanels(){
+  const root = document.getElementById('panels');
+  root.innerHTML = LEVEL_CODES.map((code,i)=>{
+    const items = ITEMS.filter(it=>it.min<=i && i<=it.max);
+    return `
+    <section class="level-panel${i===0?' active':''}" id="panel-${i}">
+      <div class="level-head">
+        <div class="big-code">${code}</div>
+        <div><h2>${LEVEL_NAMES[i].split(' · ')[1]} <span class="turkce">· ${LEVEL_NAMES[i].split(' · ')[0]}</span></h2></div>
+      </div>
+      <p class="level-desc">${LEVEL_DESC[i]}</p>
+      <p class="section-note">Каналов, шоу и подборок на уровне: <b class="mono" style="color:var(--ink)">${items.length}</b></p>
+
+      <div class="grid">${items.map((it,idx)=>itemCard(it,idx)).join('')}</div>
+
+      <div class="bonus-strip">
+        <span><b>Полезно ещё:</b></span>
+        <a href="https://www.trtcocuk.net.tr" target="_blank" rel="noopener">TRT Çocuk — официальный сайт</a>
+        <a href="https://www.trtcocuk.net.tr/yayin-akisi/" target="_blank" rel="noopener">Программа передач TRT Çocuk</a>
+      </div>
+      <div class="no-results" style="display:none;">По вашему запросу в этом уровне ничего не найдено. Попробуйте другой уровень или очистите поиск.</div>
+    </section>`;
+  }).join('');
+}
+
+function selectLevel(idx){
+  document.querySelectorAll('.tile-btn').forEach(b=>b.classList.toggle('active', parseInt(b.dataset.idx)===idx));
+  document.querySelectorAll('.level-panel').forEach(p=>p.classList.toggle('active', p.id==='panel-'+idx));
+  applyFilter();
+}
+
+function applyFilter(){
+  const q = document.getElementById('searchBox').value.trim().toLowerCase();
+  document.querySelectorAll('.level-panel.active').forEach(panel=>{
+    let anyVisible = false;
+    panel.querySelectorAll('[data-search]').forEach(card=>{
+      const match = !q || card.dataset.search.includes(q);
+      card.style.display = match ? '' : 'none';
+      if(match) anyVisible = true;
+    });
+    const noRes = panel.querySelector('.no-results');
+    noRes.style.display = (q && !anyVisible) ? 'block' : 'none';
+  });
+}
+
+renderTiles();
+renderPanels();
+document.getElementById('searchBox').addEventListener('input', applyFilter);
+document.getElementById('ctaStart').addEventListener('click', ()=>{
+  document.getElementById('levels').scrollIntoView({behavior:'smooth', block:'start'});
+});
+document.querySelectorAll('.fv-chips span, .tag-chip').forEach(el=>{
+  const code = el.textContent.trim().toUpperCase();
+  const idx = LEVEL_CODES.indexOf(code);
+  if(idx>=0){
+    el.style.cursor='pointer';
+    el.addEventListener('click', ()=>{
+      selectLevel(idx);
+      document.getElementById('levels').scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  }
+});
+</script>
+</body>
+</html>
